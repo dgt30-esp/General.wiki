@@ -1,5 +1,3 @@
-# API REST
-
 La documentación de esta API ofrece una descripción detallada de los
 *endpoints* disponibles con ejemplos de las respuestas obtenidas, así como
 información acerca del uso.
