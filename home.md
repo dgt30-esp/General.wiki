@@ -103,3 +103,9 @@ Estos errores tendrán tres categorías principales:
   | Code | Message        |
   | ---- | -------------- |
   | 11   | Internal error |
+
+## Swagger
+
+La aplicación dispone de un Swagger autogenerado por el propio código donde se pueden encontrar los diferentes *endpoints*. 
+
+> {baseUrl}/swagger-ui/index.html
