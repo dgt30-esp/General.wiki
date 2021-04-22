@@ -23,14 +23,11 @@ versión 1 obtendremos la siguiente URL:
 
 ## Autentificación
 
-- Como paso previo a la obtención del token, se debe poseer el certificado de seguridad y que la IP esté en la lista de permitidas.
+- Como paso previo a la obtención del token, se debe poseer el certificado de seguridad y que **la IP esté en la lista de permitidas**.
 
-- El **cn** del usuario registrado en el sistema debe ser enviado como parámetro.
-  
-  
-  <u>{baseUrl}/v1/token?<mark>cn=prueba</mark></u>
-  
-  <img src="https://i.loli.net/2021/03/24/jAPwrbJnsd6e7zH.png" title="" alt="2021-03-24-13-25-45-image.png" data-align="center">
+- El **cn** que está contenido en el certificado que se utiliza es el que la aplicación utiliza para comprobar si existe en el registro de usuarios.
+
+> {baseUrl}/v1/<mark>token</mark>
 
 - Si la autentificación es válida, se obtiene una respuesta con la fecha y hora en la que se ha generado, en la que expira y el propio token.
   
