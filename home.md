@@ -106,6 +106,6 @@ Estos errores tendrán tres categorías principales:
 
 ## Swagger
 
-La aplicación dispone de un Swagger autogenerado por el propio código donde se pueden encontrar los diferentes *endpoints*. 
+La aplicación dispone de un Swagger autogenerado por el propio código donde se pueden encontrar los diferentes *endpoints*.
 
 > {baseUrl}/swagger-ui/index.html
