@@ -29,12 +29,12 @@ versión 1 obtendremos la siguiente URL:
 
 > {baseUrl}/v1/<mark>token</mark>
 
-- Si la autentificación es válida, se obtiene una respuesta con la fecha y hora en la que se ha generado, en la que expira y el propio token.
+- Si la autentificación es válida, se obtiene una respuesta con la fecha y hora en formato UTC en la que se ha generado, en la que expira y el propio token.
   
   ```json
   {
-      "issuedAt": "2021-04-01T09:09:16.284",
-      "expiration": "2021-04-02T09:09:16.284",
+      "issuedAt": "2021-04-01T09:09:16.284Z",
+      "expiration": "2021-04-02T09:09:16.284Z",
       "token": "Bearer eyJhbGciOiJIUzUxMiJ9.e......."
   }
   ```

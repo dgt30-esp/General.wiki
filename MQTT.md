@@ -82,5 +82,3 @@ subscriber.subscribe("TOPIC", (tpic, msg) -> {
 Con este ejemplo hemos visto lo sencillo que es implementar un cliente a un bróker MQTT.
 
 Si se desea ampliar la información, se puede encontrar [aquí](https://mqtt.org/).
-
-
