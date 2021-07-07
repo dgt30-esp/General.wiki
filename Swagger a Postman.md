@@ -2,7 +2,9 @@ Para añadir la colección de *endpoints* a Postman debemos seguir los siguiente
 
 1) Ir al [Swagger UI](home#swagger) del caso de uso y **hacer click en el enlace de la API**
    
-   <img src="https://i.loli.net/2021/04/27/bEX2hWIqvjVYCKo.jpg" title="" alt="1.jpg" width="384">
+   
+   
+   ![1.PNG](https://i.loli.net/2021/07/07/J6bny8FRCS3tukH.png)
 2. Ese enlace abre una nueva pestaña con un texto en formato JSON. Se debe copiar el contenido en un bloc de notas y guardarlo con la **extensión .json**
    
    <img src="https://i.loli.net/2021/04/27/5bjCRp3yzfuPODX.jpg" title="" alt="2.jpg" width="387">
