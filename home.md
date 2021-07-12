@@ -69,6 +69,8 @@ Como se ha indicado anteriormente, todas las respuestas HTTP que no sean **200 �
 }
 ```
 
+*Esto no aplica para el **Caso de Uso 9 - Grúas**. La información relativa a los errores en ese caso se puede encontrar aquí.
+
 Estos errores tendrán tres categorías principales:
 
 #### Error de Autentificación
@@ -97,7 +99,7 @@ Estos errores tendrán tres categorías principales:
   | 10   | Event is marked as expired by timestamp                             |
   | 11   | Missing request header                                              |
   | 12   | Access denied role                                                  |
-  | 13   | There is an error in one or more elements of the list               |
+  | 13   | There is an error in one or more elements                           |
 
 En el caso de obtener un *error 3 - Missing required property* la respuesta obtenida tendrá un valor en el *message* que nos indicará los campos que faltan por enviar:
 
