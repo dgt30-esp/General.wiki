@@ -100,6 +100,9 @@ Estos errores tendrán tres categorías principales:
   | 11   | Missing request header                                              |
   | 12   | Access denied role                                                  |
   | 13   | There is an error in one or more elements                           |
+  | 14   | The actionId must be unique. This one has been already used         |
+  | 15   | The event type is 3. However, event has not been started            |
+  | 16   |                                                                     |
 
 En el caso de obtener un *error 3 - Missing required property* la respuesta obtenida tendrá un valor en el *message* que nos indicará los campos que faltan por enviar:
 
@@ -117,7 +120,7 @@ En el caso de obtener un *error 3 - Missing required property* la respuesta obte
   
   | Code | Message        |
   | ---- | -------------- |
-  | 14   | Internal error |
+  | 17   | Internal error |
 
 ## Swagger
 
