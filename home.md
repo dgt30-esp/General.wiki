@@ -58,8 +58,8 @@ versión 1 obtendremos la siguiente URL:
   
   <img title="" src="https://i.loli.net/2021/03/24/N759fRtgE2PWn8h.png" alt="2021-03-24-13-21-32-image.png" data-align="center">
 
-## Swagger
+## ~~Swagger~~
 
-La aplicación dispone de un Swagger autogenerado por el propio código donde se pueden encontrar los diferentes *endpoints*.
+~~La aplicación dispone de un Swagger autogenerado por el propio código donde se pueden encontrar los diferentes *endpoints*.~~
 
-> {baseUrl}/swagger-ui/index.html
+> ~~{baseUrl}/swagger-ui/index.html~~
