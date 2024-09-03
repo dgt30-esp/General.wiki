@@ -1,6 +1,6 @@
 Para realizar la conexión al bróker MQTT es posible utilizar uno de los mucho lenguajes que disponen de librerias específicas para ello e incluso directamente con librerías como Mosquito MQTT.
 
-En este caso, vamos a ver un ejemplo hecho con Java y SpringBoot.
+En este caso, vamos a ver un ejemplo hecho con Java y SpringBoot
 
 ## Conexión a MQTT con Java y SpringBoot
 
