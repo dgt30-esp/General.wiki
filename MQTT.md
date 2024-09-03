@@ -1,6 +1,6 @@
 Para realizar la conexión al bróker MQTT es posible utilizar uno de los mucho lenguajes que disponen de librerias específicas para ello e incluso directamente con librerías como Mosquito MQTT.
 
-En este caso, vamos a ver un ejemplo hecho con Java y SpringBoot
+En este caso, vamos a ver un ejemplo hecho con Java y SpringBoot.
 
 ## Conexión a MQTT con Java y SpringBoot
 
@@ -8,9 +8,9 @@ Para incluir la librería en un proyecto de Maven, tendremos que agregar la sigu
 
 ```xml
 <dependency>
-    <groupId>org.springframework.integration</groupId>
-    <artifactId>spring-integration-mqtt</artifactId>
-    <version>5.4.6</version>
+     <groupId>org.eclipse.paho</groupId>
+     <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
+     <version>1.2.5</version>
 </dependency>
 ```
 
@@ -24,7 +24,32 @@ La configuración en sí es un proceso de dos pasos: primero creamos una instanc
 
 #### Creación de una nueva instancia de IMqttClient
 
-El siguiente fragmento de código muestra cómo crear una nueva instancia síncrona de IMqttClient:
+En primer lugar, crearemos un Bean con la configuración del broker MQTT. Para este ejemplo lo creamos en una clase de configuración.
+
+URL: ssl://preproduction.cmobility30.es:8883
+```java
+@Bean
+    public void enableMqtt() throws MqttException {
+        try (MqttClient client = new MqttClient(
+            URL,
+            "client_read_XX",
+            new MemoryPersistence())) {
+
+            MqttConnectOptions mqttConnectOptions = new MqttConnectOptions();
+            mqttConnectOptions.setUserName(userDGT); 
+            mqttConnectOptions.setPassword(passwordDGT.toCharArray());
+            mqttConnectOptions.setSocketFactory(SSLSocketFactory.getDefault());
+            mqttConnectOptions.setCleanSession(false);
+            mqttConnectOptions.setAutomaticReconnect(true);
+            client.connect(mqttConnectOptions);
+
+            client.setCallback(listenerMq);
+            client.subscribe(topic);
+        } catch (MqttException e) {
+            LOGGER.error("MQTTException: "+ e.getMessage());
+        }
+    }
+```
 
 ```java
 String subscriberId = UUID.randomUUID().toString();
