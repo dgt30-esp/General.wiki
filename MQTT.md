@@ -89,6 +89,60 @@ public class ListenerMq implements MqttCallback {
 
 # Ejemplo publicador MQTT
 
+En este caso vamos a mostrar un ejemplo de publicador hacía la plataforma DGT3.0 por el interfaz MQTT. Para ello vamos a usar también Java sobre el framework de springboot.
+
+## Configuración del cliente
+
+En primer lugar, vamos a configurar la conexión con el broker. Para ello utilizaremos una función similar a la siguiente, en una clase de configuración:
+
+```java
+    private final String brokerUrl = "ssl://preproduction.cmobility30.es:8883"; 
+    @Bean
+    public MqttAsyncClient mqttClient() throws MqttException {
+        MqttAsyncClient client = new MqttAsyncClient(brokerUrl, MqttClient.generateClientId());
+        MqttConnectOptions options = new MqttConnectOptions();
+        options.setCleanSession(true);
+        options.setUserName(userDGT);  //Usuario proporcionado por la plataforma DGT3.0 (String)
+        options.setPassword(passwordDGT.toCharArray());  //Contraseña proporcionada por la plataforma DGT3.0 (String)
+
+        client.connect(options, null, new IMqttActionListener() {
+            @Override
+            public void onSuccess(IMqttToken asyncActionToken) {
+                System.out.println("Connected to broker: " + brokerUrl);
+            }
+    
+            @Override
+            public void onFailure(IMqttToken asyncActionToken, Throwable exception) {
+                System.err.println("Failed to connect to broker: " + exception.getMessage());
+            }
+        });
+        return client;
+    }
+```
+Una vez iniciado el microservicio, si todo ha ido correctamente debería visualizarse el siguiente log:
+> Connected to broker: ssl://preproduction.cmobility30.es:8883
+
+## Envio de mensajes hacia la plataforma
+
+Para este ejemplo hemos expuesto una clase servicio, que inyecta la clase MqttAsyncClient y es capaz de publicar mensajes en un tópico con el método publish.
+
+```java
+@Service
+public class MqttPublisherService {
+
+    @Autowired
+    private MqttAsyncClient mqttClient;
+
+    public void publish(String topic, String payload) {
+        try {
+            mqttClient.publish(topic, new MqttMessage(payload.getBytes()));
+        } catch (MqttException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+
 ---
 Con este ejemplo hemos visto lo sencillo que es implementar un cliente a un bróker MQTT.
 
