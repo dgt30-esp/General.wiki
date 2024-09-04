@@ -21,7 +21,7 @@ Al usar la librería, lo primero que debemos hacer para recibir mensajes de un b
 
 La librería viene de fábrica con dos implementaciones de esta interfaz, una asíncrona (MqttAsyncClient) y una síncrona (MqttClient). En nuestro caso, nos centraremos en la versión síncrona.
 
-La configuración en sí es un proceso de dos pasos: primero creamos una instancia de la clase MqttClient y la conectamos al servidor, y luego recibimos y manejamos los mensajes a través del canal MQTT. 
+La configuración en sí es un proceso de dos pasos: primero creamos una instancia de la clase MqttClient y la conectamos al servidor, luego recibimos y manejamos los mensajes a través del canal MQTT. 
 
 #### Creación de una nueva instancia de MQTT y conexión con el servidor
 
@@ -87,8 +87,9 @@ public class ListenerMq implements MqttCallback {
 }
 ```
 
----
+# Ejemplo publicador MQTT
 
+---
 Con este ejemplo hemos visto lo sencillo que es implementar un cliente a un bróker MQTT.
 
 Si se desea ampliar la información, se puede encontrar [aquí](https://mqtt.org/).
