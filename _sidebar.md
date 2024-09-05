@@ -1,7 +1,5 @@
 [Home](home)
 
-[Swagger a Postman](Swagger a Postman)
-
 [MQTT](MQTT)
 
 ---
