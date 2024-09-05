@@ -1,8 +1,8 @@
-Para realizar la conexión al bróker MQTT es posible utilizar uno de los mucho lenguajes que disponen de librerias específicas para ello e incluso directamente con librerías como Mosquito MQTT.
+## Conexión con la plataforma DGT3.0 a través de MQTT
+
+Para realizar la conexión al bróker MQTT es posible utilizar uno de los mucho lenguajes que disponen de librerías específicas para ello e incluso directamente con librerías como Mosquito MQTT.
 
 En este caso, vamos a ver un ejemplo hecho con Java y SpringBoot.
-
-## Conexión a MQTT con Java y SpringBoot
 
 Para incluir la librería en un proyecto de Maven, tendremos que agregar la siguiente dependencia:
 
