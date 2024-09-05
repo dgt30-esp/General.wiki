@@ -39,8 +39,8 @@ La configuración en sí es un proceso de dos pasos: primero creamos una instanc
 En primer lugar, crearemos un Bean con la configuración del broker MQTT. Para este ejemplo lo creamos en una clase de configuración.
 
 Para conectar nuestra instancia haremos uso del método connect(), pasando opcionalmente una instancia MqttConnectOptions que nos permite personalizar algunos aspectos del protocolo.
-En particular, podemos usar esas opciones para pasar información adicional como credenciales de seguridad, modo de recuperación de sesión, modo de reconexión, etc.
-La clase MqttConnectionOptions expone esas opciones como propiedades simples que podemos establecer usando métodos de establecimiento normales. Solo necesitamos establecer las propiedades requeridas para nuestro escenario; las restantes asumirán valores predeterminados.
+En particular, podemos usar esas opciones para añadir información adicional como credenciales de seguridad, modo de recuperación de sesión, modo de reconexión, etc.
+La clase MqttConnectionOptions expone esas opciones como propiedades simples que podemos establecer usando los métodos proporcionados por la propia librería.
 
 Formato URL: protocolo://url:puerto 
 >ej: ssl://preproduction.cmobility30.es:8883
