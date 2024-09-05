@@ -134,7 +134,7 @@ En primer lugar, vamos a configurar la conexión con el broker. Para ello utiliz
 Una vez iniciado el microservicio, si todo ha ido correctamente debería visualizarse el siguiente log:
 > Connected to broker: ssl://preproduction.cmobility30.es:8883
 
-### Envio de mensajes hacia la plataforma
+### Envío de mensajes hacia la plataforma
 
 Para este ejemplo hemos expuesto una clase servicio, que inyecta la clase MqttAsyncClient y es capaz de publicar mensajes en un tópico con el método publish.
 
