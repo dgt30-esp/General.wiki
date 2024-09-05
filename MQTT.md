@@ -1,10 +1,21 @@
-## Conexión con la plataforma DGT3.0 a través de MQTT
+# Conexión con la plataforma DGT3.0 a través de MQTT
+
+## Requisitos
+
+Será necesario cumplir los siguientes requisitos para establecer una conexión con la plataforma, de lo contrario se rechazará la conexión.
+- Dar de alta la IP desde la que se solicita la conexión (Consumidor/Publicador)
+- Obtener las credenciales MQTT (Usuario y contraseña)
+- Obtener un ID de cliente
+
+Para cumplir con estos requisitos será necesario ponerse en contacto con la plataforma DGT3.0 a través de soporte@cmobility30.es.
+
+## Consideraciones
 
 Para realizar la conexión al bróker MQTT es posible utilizar uno de los mucho lenguajes que disponen de librerías específicas para ello e incluso directamente con librerías como Mosquito MQTT.
 
 En este caso, vamos a ver un ejemplo hecho con Java y SpringBoot.
 
-Para incluir la librería en un proyecto de Maven, tendremos que agregar la siguiente dependencia:
+Usaremos la librería _paho_  de eclipse para la conexión, para ello la incluiremos en un proyecto de Maven, agregando la siguiente dependencia:
 
 ```xml
 <dependency>
@@ -13,17 +24,9 @@ Para incluir la librería en un proyecto de Maven, tendremos que agregar la sigu
      <version>1.2.5</version>
 </dependency>
 ```
-## Requisitos para conectarse a través de MQTT a la plataforma DGT3.0
 
-Será necesario cumplir los siguientes requisitos para establecer una conexión con la plataforma, de lo contrario se rechazará la conexión.
-- Dar de alta la IP desde la que se solicita la conexión (Consumidor/Publicador)
-- Obtener las credenciales MQTT (Usuario y contraseña)
-- Obtener un ID de cliente
-
-Para cumplir con estos requisitos será necesario ponerse en contacto con la plataforma DGT3.0 a través de soporte@cmobility30.es.3
-
-# Ejemplo consumidor MQTT
-## Configuración del cliente
+## Ejemplo consumidor MQTT
+### Configuración del cliente
 
 Al usar la librería, lo primero que debemos hacer para recibir mensajes de un bróker MQTT es obtener una implementación de la interfaz IMqttClient. Esta interfaz contiene todos los métodos requeridos por una aplicación para establecer una conexión con el servidor y recibir mensajes.
 
@@ -39,7 +42,8 @@ Para conectar nuestra instancia haremos uso del método connect(), pasando opcio
 En particular, podemos usar esas opciones para pasar información adicional como credenciales de seguridad, modo de recuperación de sesión, modo de reconexión, etc.
 La clase MqttConnectionOptions expone esas opciones como propiedades simples que podemos establecer usando métodos de establecimiento normales. Solo necesitamos establecer las propiedades requeridas para nuestro escenario; las restantes asumirán valores predeterminados.
 
-Formato URL: ssl://preproduction.cmobility30.es:8883
+Formato URL: protocolo://url:puerto 
+>ej: ssl://preproduction.cmobility30.es:8883
 
 ```java
 @Bean
@@ -79,27 +83,27 @@ public class ListenerMq implements MqttCallback {
     @Override
     public void connectionLost(Throwable cause) {
         LOGGER.error("Connection lost with mqtt: " + cause);
-        //AÑADIR LÓGICA CUANDO PERDEMOS CONEXION
+        //Añadir lógica en el caso de perder la conexión
     }
 
     @Override
     public void messageArrived(String topic, MqttMessage message) throws InterruptedException {
         LOGGER.info(topic + ": " + message.toString());
-        //AÑADIR LÓGICA CUANDO RECIBIMOS MENSAJE
+        //Añadir lógica en el caso de recibir un mensaje del tópico
     }
 
     @Override
     public void deliveryComplete(IMqttDeliveryToken token) {
-        //AÑADIR LÓGICA
+        //Añadir lógica
     }
 }
 ```
 
-# Ejemplo publicador MQTT
+## Ejemplo publicador MQTT
 
 En este caso vamos a mostrar un ejemplo de publicador hacía la plataforma DGT3.0 por el interfaz MQTT. Para ello vamos a usar también Java sobre el framework de springboot.
 
-## Configuración del cliente
+### Configuración del cliente
 
 En primer lugar, vamos a configurar la conexión con el broker. Para ello utilizaremos una función similar a la siguiente, en una clase de configuración:
 
@@ -130,7 +134,7 @@ En primer lugar, vamos a configurar la conexión con el broker. Para ello utiliz
 Una vez iniciado el microservicio, si todo ha ido correctamente debería visualizarse el siguiente log:
 > Connected to broker: ssl://preproduction.cmobility30.es:8883
 
-## Envio de mensajes hacia la plataforma
+### Envio de mensajes hacia la plataforma
 
 Para este ejemplo hemos expuesto una clase servicio, que inyecta la clase MqttAsyncClient y es capaz de publicar mensajes en un tópico con el método publish.
 
