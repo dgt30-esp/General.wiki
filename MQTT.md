@@ -170,8 +170,23 @@ public class MqttController {
     }
 }
 ```
+## Ejemplo conexión MQTT Explorer
+
+Con el fin de poder probar la conexión con la plataforma DGT3.0 de manera rápida y sencilla, es posible conectarse usando la herramienta [MQTT Explorer](https://mqtt-explorer.com/).
+
+La configuración para la conexión debe ser similar a la proporcionada en la siguiente imagen, pero usando las credenciales previamente proporcionadas por la plataforma.
+
+![image](https://github.com/user-attachments/assets/c62e2c71-8f4a-4e5d-b7e4-7b33b18cc631)
+
+A continuación, en la pestaña "Advanced" seremos capaces de configurar los tópicos de lectura, así como el ID de cliente correspondiente.
+
+![image](https://github.com/user-attachments/assets/6e5b2450-22db-43b1-81ee-8657b9e7ff4e)
+
+Una vez nos hemos conectado, seremos capaces de visualizar los mensajes que se están publicando en los tópicos, de la misma forma que se muestra en la siguiente imagen.
+
+![image](https://github.com/user-attachments/assets/fcc11e8b-c665-438c-add1-f2cb418fe78d)
 
 ---
-Con este ejemplo observamos una posible implementación para la conexión tanto de un cliente como de un servidor a un bróker MQTT.
+Con estos ejemplos observamos una posible implementación para la conexión tanto de un cliente como de un servidor a un bróker MQTT, así como un ejemplo de conexión con la herramienta MQTT explorer para pruebas.
 
 Si se desea ampliar la información, se puede encontrar [aquí](https://mqtt.org/).
