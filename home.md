@@ -60,4 +60,4 @@ versión 1 obtendremos la siguiente URL:
 
 ## MQTT
 
-La información relacionada con la conexión MQTT se encuentra disponible [aquí](https://github.com/dgt30-esp/General/wiki/MQTT)
+La información relacionada con la conexión MQTT se encuentra disponible [aquí](https://github.com/dgt30-esp/General/wiki/MQTT).
