@@ -13,6 +13,14 @@ Para incluir la librería en un proyecto de Maven, tendremos que agregar la sigu
      <version>1.2.5</version>
 </dependency>
 ```
+## Requisitos para conectarse a través de MQTT a la plataforma DGT3.0
+
+Será necesario cumplir los siguientes requisitos para establecer una conexión con la plataforma, de lo contrario se rechazará la conexión.
+- Dar de alta la IP desde la que se solicita la conexión (Consumidor/Publicador)
+- Obtener las credenciales MQTT (Usuario y contraseña)
+- Obtener un ID de cliente
+
+Para cumplir con estos requisitos será necesario ponerse en contacto con la plataforma DGT3.0 a través de soporte@cmobility30.es.3
 
 # Ejemplo consumidor MQTT
 ## Configuración del cliente
@@ -143,7 +151,23 @@ public class MqttPublisherService {
 }
 ```
 
+Lo siguiente es un ejemplo de controlador en el que usamos lo anteriormente expuesto para publicar un mensaje:
+
+```java
+@RestController
+public class MqttController {
+
+    @Autowired
+    private MqttPublisherService mqttPublisherService;
+
+    @PostMapping("/publish")
+    public void publish() {
+        mqttPublisherService.publish(topic, message);
+    }
+}
+```
+
 ---
-Con este ejemplo hemos visto lo sencillo que es implementar un cliente a un bróker MQTT.
+Con este ejemplo observamos una posible implementación para la conexión tanto de un cliente como de un servidor a un bróker MQTT.
 
 Si se desea ampliar la información, se puede encontrar [aquí](https://mqtt.org/).
