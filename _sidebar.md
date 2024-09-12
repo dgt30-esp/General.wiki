@@ -4,6 +4,7 @@
 
 ---
 
+[Volver a Caso de Uso 5](https://github.com/dgt30-esp/Caso-de-uso-5/wiki)
 
 [Volver a Caso de Uso 6](https://github.com/dgt30-esp/Caso-de-uso-6/wiki)
 
