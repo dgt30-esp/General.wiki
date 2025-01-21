@@ -58,6 +58,23 @@ versión 1 obtendremos la siguiente URL:
   
   <img title="" src="https://i.loli.net/2021/03/24/N759fRtgE2PWn8h.png" alt="2021-03-24-13-21-32-image.png" data-align="center">
 
+## Certificados digitales
+
+Los certificados generados se envían automáticamente por la plataforma DGT3.0 al correo electrónico indicado en el formulario, mediante dos emails: uno contiene un archivo .zip con los certificados y otro que contiene la passphrase (password) para descomprimir el paquete y para ser usado con el certificado .pfx (en caso de utilizar este tipo de certificado).
+
+En caso de no recibir estos emails se debe:
+
+- Comprobar la carpeta Spam de su correo electrónico
+- Revisar, por parte de su equipo de IT, si su servidor de correo electrónico ha bloqueado la recepción de los mismos. Esto puede ocurrir debido a que se trata de un email generado y enviado automáticamente por la plataforma, que lleva como adjuntos los certificados digitales, lo cual en ocasiones se considera como una recepción peligrosa. En tal caso, se deberían incluir las excepciones oportunas para recibir todos los emails provenientes de soporte@cmobility30.es
+
+**Automatización de renovación de certificados**
+
+Los certificados emitidos por la plataforma DGT3.0 tienen una validez de un año.
+- Dos meses antes de su caducidad recibirá un correo electrónico automático avisando de la misma
+- Un mes antes de dicha fecha, recibirá un correo electrónico automático con los nuevos certificados renovados.
+
+Es importante que revise la recepción de estos correos, y aplique en caso necesario los cambios oportunos para recibirlos, ya que están diseñados para ayudar a mantener siempre los certificados en vigor y evitar que caduquen por olvido de esta fecha.
+
 ## MQTT
 
 La información relacionada con la conexión MQTT se encuentra disponible [aquí](https://github.com/dgt30-esp/General/wiki/MQTT).
