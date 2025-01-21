@@ -71,7 +71,7 @@ En caso de no recibir estos emails se debe:
 
 Los certificados emitidos por la plataforma DGT3.0 tienen una validez de un año.
 - Dos meses antes de su caducidad recibirá un correo electrónico automático avisando de la misma
-- Un mes antes de dicha fecha, recibirá un correo electrónico automático con los nuevos certificados renovados.
+- Un mes antes de dicha fecha, recibirá un correo electrónico automático con los nuevos certificados renovados
 
 Es importante que revise la recepción de estos correos, y aplique en caso necesario los cambios oportunos para recibirlos, ya que están diseñados para ayudar a mantener siempre los certificados en vigor y evitar que caduquen por olvido de esta fecha.
 
