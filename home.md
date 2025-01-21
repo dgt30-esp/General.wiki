@@ -58,7 +58,7 @@ versión 1 obtendremos la siguiente URL:
   
   <img title="" src="https://i.loli.net/2021/03/24/N759fRtgE2PWn8h.png" alt="2021-03-24-13-21-32-image.png" data-align="center">
 
-## Certificados digitales
+## Certificados Digitales
 
 Los certificados generados se envían automáticamente por la plataforma DGT3.0 al correo electrónico indicado en el formulario, mediante dos emails: uno contiene un archivo .zip con los certificados y otro que contiene la passphrase (password) para descomprimir el paquete y para ser usado con el certificado .pfx (en caso de utilizar este tipo de certificado).
 
